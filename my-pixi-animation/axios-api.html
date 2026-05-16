@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Axios - API geoiplookup.io</title>
+</head>
+<body>
+    <h2>Тест Axios GET запрос к API geoiplookup.io</h2>
+    <button id="makeRequest">Сделать запрос к API</button>
+    <pre id="result">Нажмите кнопку...</pre>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const button = document.getElementById('makeRequest');
+        const resultDiv = document.getElementById('result');
+
+        button.addEventListener('click', async () => {
+            resultDiv.textContent = 'Отправляю запрос к https://json.geoiplookup.io ...';
+            
+            try {
+                const response = await axios.get('https://json.geoiplookup.io');
+                resultDiv.textContent = `Успех.\nСтатус: ${response.status}\n\nДанные с API:\n${JSON.stringify(response.data, null, 2)}`;
+                console.log('Успех. Данные:', response.data);
+            } catch (error) {
+                resultDiv.textContent = `Ошибка: ${error.message}`;
+                console.error('Ошибка:', error.message);
+            }
+        });
+    </script>
+</body>
+</html>

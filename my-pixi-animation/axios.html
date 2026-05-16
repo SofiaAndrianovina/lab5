@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Axios в Браузере</title>
+</head>
+<body>
+    <h2>Тест Axios GET запрос к vk.com</h2>
+    <button id="makeRequest">Сделать GET-запрос к vk.com</button>
+    <pre id="result">Нажмите кнопку...</pre>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const button = document.getElementById('makeRequest');
+        const resultDiv = document.getElementById('result');
+
+        button.addEventListener('click', async () => {
+            resultDiv.textContent = 'Отправляю запрос...';
+            
+            try {
+                const response = await axios.get('https://vk.com');
+                resultDiv.textContent = `Успех! Статус: ${response.status}\n\nПервые 300 символов:\n${response.data.substring(0, 300)}`;
+                console.log('Успех!', response.data);
+            } catch (error) {
+                resultDiv.textContent = `Ошибка: ${error.message}`;
+                console.error('Ошибка:', error.message);
+            }
+        });
+    </script>
+</body>
+</html>

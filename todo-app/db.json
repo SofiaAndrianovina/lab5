@@ -1,0 +1,23 @@
+{
+  "todos": [
+    {
+      "id": "2",
+      "userId": 1,
+      "title": "Сделать ToDo приложение",
+      "completed": false
+    },
+    {
+      "id": "3",
+      "userId": 1,
+      "title": "Настроить API сервер",
+      "completed": false
+    },
+    {
+      "userId": 1,
+      "title": "Сходить в магазин",
+      "completed": false,
+      "id": "u3qacAc9gKY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
